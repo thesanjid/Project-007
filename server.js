@@ -5,7 +5,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
-// Initialize Express
+const apiRoutes = require("./routes/api");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -14,13 +15,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Import Routes
-const apiRoutes = require("./routes/api");
-
-// API Routes
+// API routes
 app.use("/api/v1", apiRoutes);
 
-// Test Route
+// Health check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -28,23 +26,23 @@ app.get("/", (req, res) => {
   });
 });
 
-// MongoDB Connection & Server Start
-const startServer = async () => {
+// Connect to MongoDB and start the server
+async function startServer() {
   try {
-    await mongoose.connect(process.env.DATABASE);
+    if (!process.env.DATABASE) {
+      throw new Error("DATABASE environment variable is not defined");
+    }
 
+    await mongoose.connect(process.env.DATABASE);
     console.log("MongoDB Connected Successfully");
 
     app.listen(PORT, () => {
       console.log(`Server Running on Port ${PORT}`);
     });
   } catch (error) {
-    console.error("MongoDB Connection Failed:", error.message);
+    console.error("Server startup failed:", error.message);
     process.exit(1);
   }
-};
+}
 
-// Start Application
 startServer();
-
-});
