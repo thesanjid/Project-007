@@ -1,9 +1,6 @@
-
 const projectModel = require("../models/projectModel");
 
-// ==============================
-// CREATE PROJECT
-// ==============================
+// Create a project
 const createProject = async (req, res) => {
   try {
     const project = await projectModel.create(req.body);
@@ -21,9 +18,7 @@ const createProject = async (req, res) => {
   }
 };
 
-// ==============================
-// GET ALL PROJECTS
-// ==============================
+// Get all projects
 const readProject = async (req, res) => {
   try {
     const projects = await projectModel.find();
@@ -41,9 +36,7 @@ const readProject = async (req, res) => {
   }
 };
 
-// ==============================
-// UPDATE PROJECT
-// ==============================
+// Update a project
 const updateProject = async (req, res) => {
   try {
     const project = await projectModel.findByIdAndUpdate(
@@ -75,14 +68,10 @@ const updateProject = async (req, res) => {
   }
 };
 
-// ==============================
-// DELETE PROJECT
-// ==============================
+// Delete a project
 const deleteProject = async (req, res) => {
   try {
-    const project = await projectModel.findByIdAndDelete(
-      req.params.id
-    );
+    const project = await projectModel.findByIdAndDelete(req.params.id);
 
     if (!project) {
       return res.status(404).json({
@@ -103,9 +92,6 @@ const deleteProject = async (req, res) => {
   }
 };
 
-// ==============================
-// EXPORT CONTROLLERS
-// ==============================
 module.exports = {
   createProject,
   readProject,
